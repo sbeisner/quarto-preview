@@ -1,0 +1,164 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  font-family: var(--vscode-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--vscode-editor-foreground);
+  background: var(--vscode-editor-background);
+  margin: 0;
+  padding: 2rem 2.5rem 4rem;
+}
+
+.qmd-preview {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.qmd-fm {
+  text-align: center;
+  margin: 0 0 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.3));
+}
+
+.qmd-fm-title {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
+.qmd-fm-subtitle {
+  font-size: 1.15rem;
+  opacity: 0.85;
+  margin: 0 0 0.5rem;
+}
+
+.qmd-fm-author,
+.qmd-fm-date {
+  margin: 0.15rem 0;
+  opacity: 0.75;
+  font-size: 0.95rem;
+}
+
+.qmd-fm-raw {
+  background: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.1));
+  border-left: 3px solid var(--vscode-textLink-foreground, #0078d4);
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  font-family: var(--vscode-editor-font-family, monospace);
+  font-size: 0.85rem;
+}
+
+.qmd-preview h1,
+.qmd-preview h2,
+.qmd-preview h3,
+.qmd-preview h4 {
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.qmd-preview h1 { font-size: 1.75rem; border-bottom: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.3)); padding-bottom: 0.3rem; }
+.qmd-preview h2 { font-size: 1.4rem; }
+.qmd-preview h3 { font-size: 1.15rem; }
+.qmd-preview h4 { font-size: 1rem; }
+
+.qmd-preview p {
+  margin: 0.75rem 0;
+}
+
+.qmd-preview a {
+  color: var(--vscode-textLink-foreground, #3794ff);
+  text-decoration: none;
+}
+
+.qmd-preview a:hover {
+  text-decoration: underline;
+}
+
+.qmd-preview blockquote {
+  border-left: 3px solid var(--vscode-textBlockQuote-border, rgba(128, 128, 128, 0.4));
+  background: var(--vscode-textBlockQuote-background, rgba(128, 128, 128, 0.05));
+  margin: 1rem 0;
+  padding: 0.5rem 1rem;
+  color: var(--vscode-textBlockQuote-foreground, inherit);
+}
+
+.qmd-preview code {
+  font-family: var(--vscode-editor-font-family, "SF Mono", Menlo, Consolas, monospace);
+  font-size: 0.9em;
+  background: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.12));
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.qmd-preview pre {
+  margin: 1rem 0;
+}
+
+.qmd-preview pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.875rem;
+  border-radius: 0;
+}
+
+.qmd-preview pre.hljs {
+  background: var(--vscode-textCodeBlock-background, rgba(128, 128, 128, 0.12));
+  padding: 0.85rem 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-family: var(--vscode-editor-font-family, "SF Mono", Menlo, Consolas, monospace);
+}
+
+.qmd-preview img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 1rem auto;
+}
+
+.qmd-preview table {
+  border-collapse: collapse;
+  margin: 1rem 0;
+  width: 100%;
+}
+
+.qmd-preview th,
+.qmd-preview td {
+  border: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.3));
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+.qmd-preview th {
+  background: var(--vscode-editorWidget-background, rgba(128, 128, 128, 0.08));
+  font-weight: 600;
+}
+
+.qmd-preview hr {
+  border: none;
+  border-top: 1px solid var(--vscode-panel-border, rgba(128, 128, 128, 0.3));
+  margin: 2rem 0;
+}
+
+.qmd-xref {
+  color: var(--vscode-textLink-foreground, #3794ff);
+  font-weight: 500;
+}
+
+.qmd-xref-unresolved {
+  color: var(--vscode-editorWarning-foreground, #cca700);
+  font-weight: 500;
+  font-style: italic;
+}
+
+.qmd-preview .katex-display {
+  margin: 1.2rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

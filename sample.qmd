@@ -1,0 +1,77 @@
+---
+title: "Sample Quarto Document"
+subtitle: "A test fixture for the live preview"
+author:
+  - name: Steven
+date: 2026-05-20
+---
+
+## Introduction
+
+This is a **Quarto** document. The live preview renders an *approximation* — no
+code is executed.
+
+See @fig-scatter for the scatter plot, and @tbl-summary for the summary table.
+Refer to @eq-euler for the famous identity.
+
+## Code chunks
+
+Python chunk:
+
+```{python}
+#| label: fig-scatter
+#| fig-cap: "A scatter plot."
+import matplotlib.pyplot as plt
+plt.scatter([1, 2, 3], [4, 5, 6])
+plt.show()
+```
+
+R chunk with options stripped:
+
+```{r echo=false}
+library(ggplot2)
+ggplot(mtcars, aes(wt, mpg)) + geom_point()
+```
+
+Plain fenced code still works:
+
+```typescript
+function greet(name: string): string {
+  return `Hello, ${name}!`;
+}
+```
+
+## Math
+
+Inline: the area of a circle is $A = \pi r^2$.
+
+Display:
+
+$$
+e^{i\pi} + 1 = 0
+$$ {#eq-euler}
+
+## Cross-references in action
+
+- Resolved: @fig-scatter, @tbl-summary, @eq-euler
+- Unresolved: @fig-nonexistent
+
+## A table
+
+| metric | value |
+|--------|-------|
+| n      | 100   |
+| mean   | 42.0  |
+| sd     | 1.5   |
+
+: Summary statistics. {#tbl-summary}
+
+## A quote
+
+> "The best way to predict the future is to invent it." — Alan Kay
+
+## A list
+
+1. First
+2. Second
+3. Third
