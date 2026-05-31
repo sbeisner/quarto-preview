@@ -29,10 +29,23 @@ export function activate(context: vscode.ExtensionContext): void {
 
   context.subscriptions.push(openPreview);
 
+  const debounceTimers = new Map<string, ReturnType<typeof setTimeout>>();
+  const UPDATE_DELAY_MS = 150;
+
   context.subscriptions.push(
     vscode.workspace.onDidChangeTextDocument((e) => {
-      const preview = previews.get(e.document.uri.toString());
-      if (preview) preview.update();
+      const key = e.document.uri.toString();
+      const preview = previews.get(key);
+      if (!preview) return;
+      const existing = debounceTimers.get(key);
+      if (existing) clearTimeout(existing);
+      debounceTimers.set(
+        key,
+        setTimeout(() => {
+          debounceTimers.delete(key);
+          preview.update();
+        }, UPDATE_DELAY_MS),
+      );
     }),
   );
 

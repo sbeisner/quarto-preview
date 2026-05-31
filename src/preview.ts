@@ -14,7 +14,7 @@ export class QuartoPreview {
       `Preview: ${path.basename(doc.fileName)}`,
       { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true },
       {
-        enableScripts: false,
+        enableScripts: true,
         retainContextWhenHidden: true,
         localResourceRoots: [
           vscode.Uri.joinPath(context.extensionUri, 'media'),
@@ -27,6 +27,7 @@ export class QuartoPreview {
   }
 
   private disposed = false;
+  private initialized = false;
 
   private constructor(
     private readonly panel: vscode.WebviewPanel,
@@ -53,7 +54,15 @@ export class QuartoPreview {
     if (this.disposed) return;
     const body = renderQuarto(this.doc.getText());
     const rewritten = this.rewriteImageUrls(body);
-    this.panel.webview.html = this.wrap(rewritten);
+    if (!this.initialized) {
+      // Set the full document shell exactly once. Reassigning webview.html
+      // reloads the whole webview and loses the scroll position, so every
+      // subsequent change is pushed into the existing DOM via postMessage.
+      this.panel.webview.html = this.wrap(rewritten);
+      this.initialized = true;
+    } else {
+      void this.panel.webview.postMessage({ type: 'update', body: rewritten });
+    }
   }
 
   private rewriteImageUrls(html: string): string {
@@ -88,12 +97,13 @@ export class QuartoPreview {
         'katex.min.css',
       ),
     );
+    const nonce = makeNonce();
     const csp = [
       `default-src 'none'`,
       `img-src ${webview.cspSource} https: data:`,
       `style-src ${webview.cspSource} 'unsafe-inline'`,
       `font-src ${webview.cspSource}`,
-      `script-src 'none'`,
+      `script-src 'nonce-${nonce}'`,
     ].join('; ');
     const docName = path.basename(this.doc.fileName);
     return `<!doctype html>
@@ -110,9 +120,31 @@ export class QuartoPreview {
 <article class="qmd-preview">
 ${body}
 </article>
+<script nonce="${nonce}">
+  (function () {
+    const article = document.querySelector('article.qmd-preview');
+    window.addEventListener('message', function (event) {
+      const msg = event.data;
+      if (msg && msg.type === 'update' && article) {
+        // Replace only the rendered content. The window keeps its current
+        // scroll position because the document itself is never reloaded.
+        article.innerHTML = msg.body;
+      }
+    });
+  })();
+</script>
 </body>
 </html>`;
   }
+}
+
+function makeNonce(): string {
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+  let nonce = '';
+  for (let i = 0; i < 32; i++) {
+    nonce += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return nonce;
 }
 
 function escapeAttr(s: string): string {
